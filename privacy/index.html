@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy | PeakCut</title>
+  <meta name="description" content="Privacy Policy for PeakCut describing OAuth permissions, token storage, local media processing, third-party AI APIs, retention, and account deletion.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#FF8B33">
+  <link rel="icon" type="image/svg+xml" href="../brand/favicon.svg">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../" aria-label="PeakCut home">
+        <img src="../brand/logo.svg" alt="PeakCut" width="128" height="32">
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Home</a>
+        <a href="../#workflow">Workflow</a>
+        <a href="../#integrations">Integrations</a>
+        <a href="../terms/">Terms of Service</a>
+        <a href="../privacy/" aria-current="page">Privacy Policy</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="narrow legal-main">
+    <h1>Privacy Policy</h1>
+    <p class="legal-meta">Effective Date: November 19, 2026 &bull; Operator: Shaimum Choudhury</p>
+
+    <p>
+      This Privacy Policy describes how Shaimum Choudhury (&ldquo;PeakCut&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) handles data when you visit this informational website or run the PeakCut application. PeakCut is designed as a <strong>local-first desktop and self-hosted tool</strong> (binding by default to <code>127.0.0.1:8765</code>) rather than a centralized cloud service.
+    </p>
+
+    <h2>1. Static Website Data Practices</h2>
+    <p>
+      This public website (<code>index.html</code>, Terms of Service, Privacy Policy, and Acceptable Use Policy) is static HTML and CSS. It sets <strong>no cookies</strong>, runs <strong>no analytics or advertising trackers</strong>, and does not collect personal data. Standard HTTP server logs (such as IP address and request timestamp) may be processed by our static hosting provider (GitHub Pages) in accordance with its privacy policy.
+    </p>
+
+    <h2>2. Account Information &amp; OAuth Permissions Requested</h2>
+    <p>When you choose to connect a social media account inside your local PeakCut instance, PeakCut requests only the following OAuth 2.0 permissions:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Platform</th>
+            <th>OAuth Scopes</th>
+            <th>Data Accessed</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>TikTok</strong><br>(Login Kit &amp; Content Posting API)</td>
+            <td><code>user.info.basic</code><br><code>video.publish</code><br><code>video.upload</code></td>
+            <td>TikTok <code>open_id</code>, creator username/nickname, creator posting privacy options, access token, and refresh token.</td>
+            <td>Display the connected TikTok account in your dashboard and upload/publish clips you explicitly approve or queue.</td>
+          </tr>
+          <tr>
+            <td><strong>YouTube / Google</strong><br>(YouTube Data API v3)</td>
+            <td><code>youtube.upload</code><br><code>youtube.readonly</code></td>
+            <td>YouTube channel ID, channel title, access token, refresh token, and upload/processing status of uploaded clips.</td>
+            <td>Identify your target channel, perform resumable clip uploads, and verify upload/publication state.</td>
+          </tr>
+          <tr>
+            <td><strong>Buffer &amp; Cloudinary</strong><br>(Optional TikTok Queue &amp; Media Staging)</td>
+            <td>Personal API key / Upload API key &amp; secret</td>
+            <td>Connected Buffer TikTok channel IDs, post IDs/delivery states, and temporary MP4 upload for Buffer HTTPS fetch.</td>
+            <td>Queue or draft approved clips to mapped TikTok destinations and remove temporary hosted media after confirmed completion and retention grace period.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      If PeakCut is run in multi-user mode (<code>PEAKCUT_ACCOUNTS=1</code>), it also stores account email, display name, password hash (scrypt) or Google Sign-In ID, and session metadata. In default local Windows desktop mode (<code>PEAKCUT_ACCOUNTS=0</code>), no user registration or external login is required and PeakCut operates under a single local owner profile.
+    </p>
+
+    <h2>3. Why Access Tokens Are Needed</h2>
+    <p>
+      OAuth access tokens and refresh tokens are needed so PeakCut can authenticate requests to YouTube or TikTok on your behalf without asking you to re-authorize every upload, refresh expired short-lived tokens, query creator posting options, and check whether an uploaded video finished processing.
+    </p>
+
+    <h2>4. Where Data Is Stored and How It Is Protected</h2>
+    <ul>
+      <li><strong>Local Storage:</strong> In standard local operation, connected-account OAuth tokens (<code>accounts.json</code>), platform app credentials (<code>apps.json</code> or <code>.env</code>), AI API keys (<code>ai.json</code> or <code>.env</code>), source permissions (<code>rights.json</code>), publishing ledger records (<code>publish_ledger.db</code>), jobs, and rendered clips are stored locally inside PeakCut's configured data directory on your machine (defaulting to <code>data/</code>).</li>
+      <li><strong>Windows DPAPI &amp; Temporary Media Staging:</strong> Optional Buffer API keys (<code>buffer_secret.dpapi</code>) and Cloudinary credentials (<code>cloudinary_secret.dpapi</code>) are encrypted at rest on Windows using Windows DPAPI. When Buffer publishing is used, only the specific approved clip is temporarily staged on Cloudinary under an unguessable public ID so Buffer can fetch it over HTTPS, and is removed automatically after confirmed completion and a retention grace period.</li>
+      <li><strong>Access Controls &amp; Honest Disclosure:</strong> PeakCut binds to <code>127.0.0.1</code> by default, enforces same-origin checks on state-changing requests, never returns full AI keys, Buffer keys, or client secrets to the browser UI, and attempts restrictive file permissions (<code>0600</code> on POSIX systems; on Windows, file access is governed by your Windows user account NTFS permissions). OAuth tokens and keys stored in local JSON files (<code>accounts.json</code>, <code>apps.json</code>, <code>ai.json</code>) are <em>not</em> encrypted with Windows DPAPI; keep your OS account and local disk encrypted and secure.</li>
+    </ul>
+
+    <h2>5. AI and Third-Party Processing</h2>
+    <ul>
+      <li><strong>Speech-to-Text:</strong> Speech transcription runs locally on your machine using <code>sherpa-onnx</code> (<code>sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8</code>), or an optional local/remote ASR worker you configure (<code>PEAKCUT_ASR_URL</code>).</li>
+      <li><strong>AI Highlight Selection &amp; Editorial Evaluation:</strong> PeakCut sends timestamped transcript text, stream/video title, channel name, and loudness/chat spike markers to the AI provider you configure using your own API key (such as Google Gemini, OpenAI, Grok, Anthropic Claude, OpenRouter, or a local Ollama endpoint). If optional facecam detection or visual framing QA (<code>PEAKCUT_VISION_QA=1</code>) is enabled, a single JPEG frame snapshot from a video or clip may also be sent to that provider. Your use of that AI provider is subject to its own API terms and data policy.</li>
+      <li><strong>Livestream Platforms:</strong> PeakCut connects to public stream endpoints (such as Twitch, YouTube, or Kick via <code>yt-dlp</code>/<code>ffmpeg</code>, and Twitch IRC <code>irc.chat.twitch.tv:6697</code> for live chat activity) only for channels you configure and authorize.</li>
+      <li><strong>No Sale or Advertising Use:</strong> PeakCut does not sell user data, does not use connected-account data for advertising, and does not train AI models on your videos or clips.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Google API Services User Data Policy:</strong> PeakCut's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.
+    </div>
+
+    <h2>6. Processing of Livestreams and Video Files</h2>
+    <ul>
+      <li>Live streams are captured locally into 6-second MPEG-TS rolling buffer segments. Segments older than your configured buffer window are automatically deleted unless pinned for an active clip render.</li>
+      <li>Live Twitch chat monitoring keeps a rolling in-memory activity window (<code>CHAT_KEEP = 600</code> seconds) to detect chat-rate and emote bursts; PeakCut does not archive full chat transcripts to disk.</li>
+      <li>Rendered clips and uploaded/selected source media remain in your local jobs folder until you delete them.</li>
+    </ul>
+
+    <h2>7. Logs, Metadata, and Retention</h2>
+    <ul>
+      <li><strong>Operational Logs:</strong> PeakCut writes background worker logs locally (<code>worker.log</code>, rotated at 2&nbsp;MiB across up to 3 archived files), per-session <code>ffmpeg.log</code> files inside job directories, and per-creator activity logs (<code>log.jsonl</code>, capped at 500 lines / 1&nbsp;MB).</li>
+      <li><strong>AI Budget &amp; Post Records:</strong> Local records track AI request timestamps/token counts (<code>usage.json</code> / SQLite), media staging totals (<code>media_ledger.json</code>), and cross-provider queued/completed upload metadata (<code>posts.json</code> and <code>publish_ledger.db</code>).</li>
+      <li><strong>Retention:</strong> Data stays on your local machine until you delete individual clips, jobs, creators, or your entire local workspace, or uninstall/remove the PeakCut data directory.</li>
+    </ul>
+
+    <h2>8. User Consent</h2>
+    <p>
+      Live capture, rendering, and social media uploads require explicit operator configuration: adding source rights in <code>rights.json</code>, enabling operational switches in the dashboard, and completing OAuth authorization directly on Google or TikTok's consent screen.
+    </p>
+
+    <h2>9. Revoking TikTok / YouTube Access &amp; Disconnecting Accounts</h2>
+    <ul>
+      <li><strong>In PeakCut:</strong> Go to <em>Settings &rarr; Connected apps</em> and remove/disconnect any connected YouTube or TikTok account (which calls <code>DELETE /api/accounts/{id}</code> and removes its stored tokens from <code>accounts.json</code>).</li>
+      <li><strong>On TikTok:</strong> Open TikTok Settings &rarr; <em>Security and permissions</em> &rarr; <em>Apps and services</em> (or Authorized Apps) and revoke access for <strong>PeakCut</strong>.</li>
+      <li><strong>On Google / YouTube:</strong> Open your Google Account &rarr; <em>Security</em> &rarr; <em>Third-party apps &amp; services</em> and remove access for <strong>PeakCut</strong>.</li>
+    </ul>
+
+    <h2>10. Data Deletion Requests and Handling</h2>
+    <p>
+      Because PeakCut runs locally on your machine, you have direct control over all stored data and can delete clips, jobs, connected accounts, or the entire local workspace from the PeakCut interface (or by deleting the local <code>data/</code> directory). If any information was shared with us via support email or if you need assistance deleting data, send a request to <a href="mailto:shaimumchowdhuryprinon@gmail.com">shaimumchowdhuryprinon@gmail.com</a>. We will verify your request and respond promptly.
+    </p>
+
+    <h2>11. Children's Privacy</h2>
+    <p>
+      PeakCut is not directed to children under 13 (or under the applicable age of digital consent in your jurisdiction). We do not knowingly collect personal information from children.
+    </p>
+
+    <h2>12. Changes &amp; Contact Information</h2>
+    <p>
+      We may update this Privacy Policy to reflect software or legal changes by updating the effective date on this page. For privacy questions or data deletion requests, contact Shaimum Choudhury at <a href="mailto:shaimumchowdhuryprinon@gmail.com">shaimumchowdhuryprinon@gmail.com</a>.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../" aria-label="PeakCut home">
+            <img src="../brand/logo-light.svg" alt="PeakCut" width="128" height="32">
+          </a>
+          <p>Local-first AI livestream clipping and vertical publishing studio.</p>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <ul>
+            <li><a href="../#functionality">Functionality</a></li>
+            <li><a href="../#workflow">Creator Workflow</a></li>
+            <li><a href="../#integrations">Integrations</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="../terms/">Terms of Service</a></li>
+            <li><a href="../privacy/">Privacy Policy</a></li>
+            <li><a href="../acceptable-use/">Acceptable Use Policy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:shaimumchowdhuryprinon@gmail.com">shaimumchowdhuryprinon@gmail.com</a></li>
+            <li><a href="../#contact">Operator Info</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Shaimum Choudhury &mdash; PeakCut</span>
+        <span>No tracking cookies &bull; No third-party analytics</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
