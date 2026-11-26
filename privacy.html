@@ -3,168 +3,202 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy Policy — PeakCut</title>
-  <meta name="description" content="PeakCut Privacy Policy covering Google OAuth, YouTube API Services, local encrypted storage, and data deletion.">
+  <title>Privacy Policy — Deck Studio</title>
+  <meta name="description" content="Deck Studio (formerly PeakCut) Privacy Policy covering Google OAuth 2.0, YouTube API Services, channel-locked reconnection, Windows DPAPI encrypted local storage, Buffer/TikTok staging, and data deletion.">
+  <meta name="theme-color" content="#0C0E12">
+  <link rel="icon" type="image/svg+xml" href="brand/favicon.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to main content</a>
+
   <header>
     <div class="wrap nav">
-      <a class="brand" href="./">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>PeakCut</span>
+      <a class="brand" href="./" aria-label="Deck Studio home">
+        <img src="brand/logo-light.svg" alt="Deck Studio" width="198" height="33">
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="./">Home</a>
-        <a class="active" href="privacy.html">Privacy Policy</a>
+        <a class="active" href="privacy.html" aria-current="page">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
+        <a href="acceptable-use/">Acceptable Use</a>
       </nav>
     </div>
   </header>
 
-  <main class="wrap doc">
+  <main id="main" class="wrap doc">
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective Date: November 27, 2026 &middot; Application: PeakCut</p>
+    <p class="meta">Effective Date: November 27, 2026 &middot; Application: Deck Studio (formerly PeakCut)</p>
 
     <p>
-      This Privacy Policy explains how <strong>PeakCut</strong> accesses, uses, stores, and deletes
-      user data, including data obtained through Google OAuth 2.0 and YouTube API Services.
+      This Privacy Policy explains how <strong>Deck Studio</strong> (<em>formerly PeakCut</em>)
+      accesses, uses, stores, protects, and deletes user data when you visit this static informational
+      website or run the Deck Studio application, including data obtained through Google OAuth 2.0,
+      YouTube API Services, TikTok, and Buffer integrations.
     </p>
 
     <div class="notice">
       <p>
-        PeakCut's use and transfer to any other app of information received from Google APIs will
-        adhere to the
+        <strong>Google API Services User Data Policy (Limited Use):</strong> Deck Studio's use and
+        transfer to any other app of information received from Google APIs will adhere to the
         <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener noreferrer">Google API Services User Data Policy</a>,
         including the Limited Use requirements.
       </p>
     </div>
 
-    <h2>1. Local-First Architecture</h2>
-    <p>
-      PeakCut is a local-first video clipping and publishing studio that runs directly on the
-      operator's own computer. PeakCut does not operate a central cloud server that collects,
-      aggregates, sells, or shares your Google OAuth credentials, video files, or channel analytics.
-    </p>
-
-    <h2>2. Google &amp; YouTube API Data We Access</h2>
-    <p>
-      When you connect a YouTube channel in PeakCut using Google OAuth 2.0, PeakCut requests only
-      the scopes required for the features you use:
-    </p>
-    <table>
-      <thead>
-        <tr>
-          <th>Google OAuth Scope</th>
-          <th>Data Accessed &amp; Exact Purpose</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><code>https://www.googleapis.com/auth/youtube.upload</code></td>
-          <td>
-            Uploads operator-approved short-form videos (YouTube Shorts) and metadata (title,
-            description, tags, privacy status) to your connected YouTube channel, and deletes
-            private validation uploads created during connection checks.
-          </td>
-        </tr>
-        <tr>
-          <td><code>https://www.googleapis.com/auth/youtube.readonly</code></td>
-          <td>
-            Reads basic channel identity (channel ID, title, handle, thumbnail) to display your
-            connected account, checks video processing status and public video statistics, and
-            verifies Creative Commons license metadata when inspecting public source videos.
-          </td>
-        </tr>
-        <tr>
-          <td><code>https://www.googleapis.com/auth/yt-analytics.readonly</code></td>
-          <td>
-            Optionally reads YouTube Analytics metrics (views, engaged views, average view duration,
-            average view percentage, and shares) for videos published to your connected channel so
-            you can evaluate clip performance inside PeakCut.
-          </td>
-        </tr>
-      </tbody>
-    </table>
-
-    <h2>3. How We Use Google User Data</h2>
+    <h2>1. Local-First Architecture &amp; Static Website Practices</h2>
     <ul>
-      <li>To authenticate your YouTube channel and display its name, handle, and avatar in PeakCut.</li>
-      <li>To upload vertical short-form videos to your YouTube channel when publishing is enabled by you.</li>
-      <li>To check upload processing status and display performance metrics for your published videos.</li>
       <li>
-        PeakCut <strong>never</strong> sells Google user data, <strong>never</strong> uses Google
-        user data for advertising, and <strong>never</strong> uses Google user data to train
-        generalized artificial intelligence or machine learning models.
+        <strong>Local-First Studio:</strong> Deck Studio runs directly on the operator's own computer
+        (binding to <code>127.0.0.1</code> by default) or self-hosted server. Deck Studio does not
+        operate a centralized vendor cloud that harvests, aggregates, sells, or shares your OAuth
+        tokens, media files, or channel analytics.
+      </li>
+      <li>
+        <strong>Zero Website Trackers:</strong> This public documentation site sets no cookies, runs
+        no advertising or behavioral analytics scripts, and collects no personal form data. Standard
+        HTTP access logs are processed by GitHub Pages solely to deliver static files.
       </li>
     </ul>
 
-    <h2>4. Storage, Security &amp; Encryption</h2>
+    <h2>2. Google, YouTube &amp; Platform Scopes We Access</h2>
+    <p>
+      When you connect an account in Deck Studio, the application requests only the narrow OAuth 2.0
+      scopes or API permissions required for operator-initiated workflows:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Platform / Scope</th>
+            <th>Data Accessed &amp; Exact Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>https://www.googleapis.com/auth/youtube.upload</code></td>
+            <td>
+              Uploads operator-approved vertical videos (YouTube Shorts) and metadata (title,
+              description, tags, privacy status) to your connected YouTube channel via resumable
+              sessions, and deletes temporary private validation clips when requested by you.
+            </td>
+          </tr>
+          <tr>
+            <td><code>https://www.googleapis.com/auth/youtube.readonly</code></td>
+            <td>
+              Verifies immutable YouTube channel identity (<code>channels?mine=true</code> channel ID,
+              title, custom URL, long-upload eligibility) for 3-state health checks
+              (<code>CONNECTED</code>, <code>NEEDS_AUTHORIZATION</code>, <code>ERROR</code>) and
+              channel-locked OAuth reconnection, checks video processing status, and reads public
+              video statistics and Creative Commons license metadata.
+            </td>
+          </tr>
+          <tr>
+            <td><code>https://www.googleapis.com/auth/yt-analytics.readonly</code></td>
+            <td>
+              Reads YouTube Analytics Shorts metrics (<code>views</code>, <code>engagedViews</code>,
+              <code>averageViewDuration</code>, <code>averageViewPercentage</code>,
+              <code>shares</code>) for your connected channel across <code>2h</code>,
+              <code>24h</code>, <code>72h</code>, <code>7d</code>, and <code>28d</code> evaluation
+              horizons. When this scope is not granted, Deck Studio leaves unavailable metrics as
+              explicit <code>None</code> rather than fabricating values.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Buffer &amp; TikTok</strong><br>(Queue / Draft &amp; Direct OAuth)</td>
+            <td>
+              Stages approved Shorts to mapped Buffer TikTok destinations as drafts or scheduled
+              queue items (using temporary HTTPS media hosting cleaned up after delivery
+              reconciliation), or connects via TikTok Login Kit &amp; Content Posting API
+              (<code>user.info.basic</code>, <code>video.publish</code>) where configured.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Channel-Locked OAuth Verification &amp; How We Use Google User Data</h2>
     <ul>
       <li>
-        OAuth access tokens, refresh tokens, and operator-configured API credentials are stored
-        locally on the operator's Windows machine inside PeakCut's local data directory and
-        encrypted at rest using <strong>Windows Data Protection API (DPAPI)</strong>.
+        <strong>Channel-Locked Reconnection Guard:</strong> When reconnecting an existing YouTube
+        account, Deck Studio binds the expected immutable YouTube channel ID to the one-time CSRF
+        state. If Google returns a different channel during callback, Deck Studio rejects the
+        mismatch and refuses to overwrite or save tokens.
       </li>
       <li>
-        Cached channel metadata and local analytics snapshots are stored only in the local
-        application directory on the operator's machine.
+        <strong>Permitted Operational Uses Only:</strong> Google user data is used strictly to
+        verify channel ownership, upload operator-authorized Shorts, reconcile processing status,
+        and display multi-horizon (`2h`–`28d`) performance telemetry inside your local workspace.
+      </li>
+      <li>
+        <strong>Strict Prohibitions:</strong> Deck Studio <strong>never</strong> sells Google user
+        data, <strong>never</strong> uses Google user data for targeted advertising, and
+        <strong>never</strong> uses Google user data to train generalized AI or machine-learning
+        models.
       </li>
     </ul>
 
-    <h2>5. Third-Party Services</h2>
+    <h2>4. Local Storage &amp; Windows DPAPI Encryption</h2>
+    <ul>
+      <li>
+        On Windows, connected-account OAuth access tokens and refresh tokens
+        (<code>accounts.json</code>), platform OAuth app secrets (<code>apps.json</code>), Buffer
+        credentials (<code>buffer_secret.dpapi</code>), and Cloudinary staging credentials
+        (<code>cloudinary_secret.dpapi</code>) are encrypted at rest using <strong>Windows Data
+        Protection API (DPAPI)</strong> bound to the local Windows user context.
+      </li>
+      <li>
+        Local speech transcription runs on-device via <code>sherpa-onnx</code>. Only the specific
+        transcript excerpts, metadata, or optional frame snapshots needed for clip selection or
+        narration are sent to the AI provider you explicitly configure with your own API key.
+      </li>
+    </ul>
+
+    <h2>5. Third-Party Policies</h2>
     <p>
-      PeakCut uses YouTube API Services. By using PeakCut's YouTube features, you are also subject
-      to the <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a>
-      and the <a href="https://www.youtube.com/t/terms" rel="noopener noreferrer">YouTube Terms of Service</a>.
-    </p>
-    <p>
-      If you optionally configure third-party integrations in PeakCut—such as the Google Gemini API
-      (for clip selection, editorial scoring, or voiceover generation), Buffer or Cloudinary (for
-      optional TikTok staging), or public Twitch/Kick metadata lookups—only the specific media or
-      metadata required for those optional features is sent to those services using your own
-      configured credentials. Google OAuth tokens are never shared with third-party services.
+      Deck Studio uses YouTube API Services. By using Deck Studio's YouTube integrations, you are
+      also subject to the
+      <a href="https://www.youtube.com/t/terms" rel="noopener noreferrer">YouTube Terms of Service</a>
+      and the
+      <a href="http://www.google.com/policies/privacy" rel="noopener noreferrer">Google Privacy Policy</a>.
     </p>
 
     <h2>6. Data Retention, Revocation &amp; Deletion</h2>
-    <p>You control your data and can delete or revoke access at any time:</p>
     <ul>
       <li>
-        <strong>Disconnect in PeakCut:</strong> Removing a connected YouTube account in PeakCut
-        immediately deletes its stored local OAuth tokens and account record.
+        <strong>Disconnect Locally:</strong> Removing a connected account in Deck Studio
+        (<em>Settings &rarr; Connected apps</em>, <code>DELETE /api/accounts/{id}</code>) immediately
+        deletes its stored tokens from local storage.
       </li>
       <li>
-        <strong>Delete Local Account Data:</strong> Deleting your PeakCut user account removes your
-        local credentials, posting history, and usage records from the machine.
+        <strong>Delete Workspace Data:</strong> Deleting jobs, clips, creators, user accounts, or
+        the local <code>data/</code> directory permanently removes those records from your machine.
       </li>
       <li>
-        <strong>Revoke via Google:</strong> You can revoke PeakCut's access to your Google account
-        at any time through the
-        <a href="https://myaccount.google.com/permissions" rel="noopener noreferrer">Google Security Settings / Account Permissions page</a>.
+        <strong>Revoke Google Access Directly:</strong> You may revoke Deck Studio's (or legacy
+        PeakCut's) OAuth permissions at any time from your Google Account at
+        <a href="https://myaccount.google.com/permissions" rel="noopener noreferrer">https://myaccount.google.com/permissions</a>.
       </li>
     </ul>
 
-    <h2>7. Changes to This Policy</h2>
+    <h2>7. Changes &amp; Contact</h2>
     <p>
-      We may update this Privacy Policy to reflect changes in PeakCut or applicable API policies.
-      The effective date at the top of this page indicates the latest revision.
-    </p>
-
-    <h2>8. Contact</h2>
-    <p>
-      If you have questions about this Privacy Policy or how PeakCut handles data, contact
-      <a href="mailto:support@peakcut.app">support@peakcut.app</a>.
+      We may revise this Privacy Policy as Deck Studio evolves; the effective date at the top of
+      this page reflects the latest version. For privacy inquiries, data-deletion assistance, or
+      compliance questions, open an issue at
+      <a href="https://github.com/problemsolver-web/peakcut-site/issues" rel="noopener noreferrer">https://github.com/problemsolver-web/peakcut-site/issues</a>.
     </p>
   </main>
 
   <footer>
     <div class="wrap footer-row">
-      <span>&copy; 2026 PeakCut</span>
+      <span>&copy; 2026 Deck Studio (formerly PeakCut)</span>
       <div class="nav-links">
         <a href="./">Home</a>
         <a href="terms.html">Terms of Service</a>
+        <a href="acceptable-use/">Acceptable Use</a>
         <a href="https://www.youtube.com/t/terms" rel="noopener noreferrer">YouTube Terms of Service</a>
-        <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a>
+        <a href="http://www.google.com/policies/privacy" rel="noopener noreferrer">Google Privacy Policy</a>
       </div>
     </div>
   </footer>

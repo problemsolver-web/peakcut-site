@@ -3,115 +3,157 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PeakCut — Local-First Short-Form Video Clipping Studio</title>
-  <meta name="description" content="PeakCut is a local-first short-form video clipping and publishing studio for creators managing YouTube Shorts workflows.">
+  <title>Deck Studio — Autonomous Short-Form Production &amp; Publishing Studio</title>
+  <meta name="description" content="Deck Studio (formerly PeakCut) is a local-first autonomous short-form video production, framing, captioning, and publishing studio for YouTube Shorts and TikTok workflows.">
+  <meta name="theme-color" content="#0C0E12">
+  <link rel="icon" type="image/svg+xml" href="brand/favicon.svg">
+  <link rel="apple-touch-icon" href="brand/deck-studio-120.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to main content</a>
+
   <header>
     <div class="wrap nav">
-      <a class="brand" href="./">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>PeakCut</span>
+      <a class="brand" href="./" aria-label="Deck Studio home">
+        <img src="brand/logo-light.svg" alt="Deck Studio" width="198" height="33">
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="active" href="./">Home</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
+        <a href="acceptable-use/">Acceptable Use</a>
       </nav>
     </div>
   </header>
 
-  <main class="wrap">
-    <div class="hero">
-      <span class="eyebrow">Creator Production Studio</span>
-      <h1>Local-first short-form video clipping for YouTube creators</h1>
+  <div class="hero-band">
+    <div class="wrap">
+      <span class="eyebrow">Broadcast &amp; Editorial Production Studio</span>
+      <h1>Local-first autonomous short-form production &amp; publishing</h1>
       <p class="lead">
-        PeakCut helps creators transform authorized long-form video into vertical 9:16 Shorts with
-        automated highlight detection, editorial quality checks, synchronized captions, and direct
-        YouTube channel publishing under the creator's own control.
+        <strong>Deck Studio</strong> transforms authorized long-form video and live streams into
+        vertical 9:16 Shorts with adaptive framing, RGB burned-subtitle removal, synchronized
+        narration and captions, and channel-locked publishing under strict operator control.
       </p>
       <div class="actions">
-        <a class="btn btn-primary" href="privacy.html">Read Privacy Policy</a>
-        <a class="btn" href="terms.html">Read Terms of Service</a>
+        <a class="btn btn-primary" href="privacy.html">Privacy Policy</a>
+        <a class="btn" href="terms.html">Terms of Service</a>
+        <a class="btn" href="acceptable-use/">Acceptable Use Policy</a>
+      </div>
+      <div class="transition-banner">
+        <strong>Brand Transition Notice:</strong> <strong>Deck Studio (formerly PeakCut)</strong> is
+        the updated product identity for the local-first short-form studio operating under our
+        existing Google OAuth 2.0 application configuration. All local data protections, Windows
+        DPAPI token encryption, and Google API Services Limited Use commitments remain continuously
+        in force.
       </div>
     </div>
+  </div>
 
-    <section>
-      <h2>What PeakCut Does</h2>
+  <main id="main" class="wrap">
+    <section id="capabilities">
+      <h2>Production &amp; Publishing Capabilities</h2>
       <div class="grid">
         <div class="card">
-          <h3>Highlight Extraction &amp; Editing</h3>
+          <h3>Adaptive 9:16 Framing &amp; Subtitle Hygiene</h3>
           <p>
-            Identifies high-engagement moments from creator-authorized sources, reframes footage to
-            1080&times;1920 vertical video, normalizes audio, and renders stylized captions locally.
+            Reframes authorized creator footage to 1080&times;1920 vertical video across gameplay,
+            talking-head, and split-speaker layouts, crops or blocks duplicate RGB burned-in source
+            subtitles, and aligns full voiceover narration end-to-end.
           </p>
         </div>
         <div class="card">
-          <h3>YouTube Shorts Publishing</h3>
+          <h3>Channel-Locked YouTube Publishing</h3>
           <p>
-            Uses official Google OAuth 2.0 and YouTube Data API v3 to upload finished Shorts to the
-            creator's connected YouTube channel and verify processing status.
+            Connects via official Google OAuth 2.0 and YouTube Data API v3 with strict immutable
+            channel ID verification, refusing mismatched OAuth callbacks before storing tokens.
           </p>
+          <div class="state-row" aria-label="Connection health states">
+            <span class="state-pill state-ok">CONNECTED</span>
+            <span class="state-pill state-warn">NEEDS_AUTHORIZATION</span>
+            <span class="state-pill state-err">ERROR</span>
+          </div>
         </div>
         <div class="card">
-          <h3>Channel Performance Insights</h3>
+          <h3>US Eastern Scheduling &amp; Multi-Horizon Telemetry</h3>
           <p>
-            Optionally reads YouTube Data and YouTube Analytics metrics for the creator's own
-            published Shorts to measure retention, views, and engagement.
+            Supports DST-safe <code>America/New_York</code> adaptive 3-post and 4-post daily
+            schedules, Buffer-staged TikTok drafts and queues, and read-only performance snapshots
+            at <code>2h</code>, <code>24h</code>, <code>72h</code>, <code>7d</code>, and
+            <code>28d</code> horizons.
           </p>
         </div>
       </div>
     </section>
 
-    <section>
+    <section id="google-compliance">
       <h2>Google &amp; YouTube API Transparency</h2>
       <div class="notice">
         <p>
-          PeakCut's use and transfer to any other app of information received from Google APIs
+          Deck Studio's use and transfer to any other app of information received from Google APIs
           adheres to the
           <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener noreferrer">Google API Services User Data Policy</a>,
-          including the Limited Use requirements.
+          including the Limited Use requirements. Use of YouTube features is also governed by the
+          <a href="https://www.youtube.com/t/terms" rel="noopener noreferrer">YouTube Terms of Service</a>
+          and the
+          <a href="http://www.google.com/policies/privacy" rel="noopener noreferrer">Google Privacy Policy</a>.
         </p>
       </div>
-      <div class="grid">
+      <div class="grid-2">
         <div class="card">
-          <h3>Local-First Token Storage</h3>
+          <h3>Windows DPAPI Encrypted Local Storage</h3>
           <p>
-            OAuth access and refresh tokens are stored locally on the operator's machine and
-            encrypted at rest using Windows DPAPI. PeakCut does not run a central cloud database
-            that collects or resells your Google tokens.
+            OAuth access tokens, refresh tokens, and configured platform secrets are stored locally
+            on the operator's machine and encrypted at rest using Windows Data Protection API
+            (DPAPI). Deck Studio runs no centralized cloud database that collects or resells your
+            credentials.
           </p>
         </div>
         <div class="card">
-          <h3>Operator-Controlled Access</h3>
+          <h3>Explicit Operator Control &amp; Revocation</h3>
           <p>
-            You choose which YouTube channels to connect, whether publishing is enabled, and when to
-            disconnect. You can revoke PeakCut's access at any time from your
-            <a href="https://myaccount.google.com/permissions" rel="noopener noreferrer">Google Account permissions</a>.
+            Publishing stays disabled by default until explicitly authorized by the operator. You
+            can disconnect accounts locally at any time or revoke Deck Studio's access directly in
+            <a href="https://myaccount.google.com/permissions" rel="noopener noreferrer">Google Account Permissions</a>.
           </p>
         </div>
       </div>
     </section>
 
-    <section>
-      <h2>Contact &amp; Support</h2>
+    <section id="licensing">
+      <h2>Open-Source Attribution &amp; Licensing</h2>
+      <div class="card">
+        <p>
+          Deck Studio is built upon <strong>PeakCut</strong> (<code>Copyright (c) 2026 PeakCut contributors</code>,
+          MIT License in <code>LICENSE</code>) and incorporates caption chunking software from
+          <strong>SupoClip</strong> under the <strong>GNU Affero General Public License v3.0 (AGPL-3.0)</strong>
+          (<code>third_party/NOTICE.md</code>, <code>third_party/SupoClip-AGPL-3.0.txt</code>). The combined
+          work is governed by GNU AGPL-3.0 alongside upstream MIT attribution notices and is never
+          represented as MIT-only.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Support, Privacy &amp; Compliance Inquiries</h2>
       <p>
-        For questions about PeakCut, privacy requests, or YouTube API compliance inquiries, contact:
-        <a href="mailto:support@peakcut.app">support@peakcut.app</a> (or open an issue in the
-        PeakCut documentation repository).
+        For questions about Deck Studio (formerly PeakCut), privacy or data-deletion requests, or
+        API compliance inquiries, please open an issue on our official tracker:
+        <a href="https://github.com/problemsolver-web/peakcut-site/issues" rel="noopener noreferrer">https://github.com/problemsolver-web/peakcut-site/issues</a>.
       </p>
     </section>
   </main>
 
   <footer>
     <div class="wrap footer-row">
-      <span>&copy; 2026 PeakCut</span>
+      <span>&copy; 2026 Deck Studio (formerly PeakCut) &middot; Zero cookies or trackers</span>
       <div class="nav-links">
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
+        <a href="acceptable-use/">Acceptable Use</a>
         <a href="https://www.youtube.com/t/terms" rel="noopener noreferrer">YouTube Terms of Service</a>
-        <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a>
+        <a href="http://www.google.com/policies/privacy" rel="noopener noreferrer">Google Privacy Policy</a>
       </div>
     </div>
   </footer>

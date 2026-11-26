@@ -3,109 +3,143 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Terms of Service — PeakCut</title>
-  <meta name="description" content="PeakCut Terms of Service, including YouTube Terms of Service compliance and creator rights responsibilities.">
+  <title>Terms of Service — Deck Studio</title>
+  <meta name="description" content="Deck Studio (formerly PeakCut) Terms of Service covering YouTube Terms of Service compliance, creator rights responsibilities, operator publishing locks, and MIT + GNU AGPL-3.0 licensing.">
+  <meta name="theme-color" content="#0C0E12">
+  <link rel="icon" type="image/svg+xml" href="brand/favicon.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to main content</a>
+
   <header>
     <div class="wrap nav">
-      <a class="brand" href="./">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>PeakCut</span>
+      <a class="brand" href="./" aria-label="Deck Studio home">
+        <img src="brand/logo-light.svg" alt="Deck Studio" width="198" height="33">
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="./">Home</a>
         <a href="privacy.html">Privacy Policy</a>
-        <a class="active" href="terms.html">Terms of Service</a>
+        <a class="active" href="terms.html" aria-current="page">Terms of Service</a>
+        <a href="acceptable-use/">Acceptable Use</a>
       </nav>
     </div>
   </header>
 
-  <main class="wrap doc">
+  <main id="main" class="wrap doc">
     <h1>Terms of Service</h1>
-    <p class="meta">Effective Date: November 27, 2026 &middot; Application: PeakCut</p>
+    <p class="meta">Effective Date: November 27, 2026 &middot; Application: Deck Studio (formerly PeakCut)</p>
 
     <p>
-      These Terms of Service ("Terms") govern your use of the <strong>PeakCut</strong> software
-      application and its YouTube API integration features. By using PeakCut, you agree to these
-      Terms.
+      These Terms of Service ("Terms") govern your access to and use of <strong>Deck Studio</strong>
+      (<em>formerly PeakCut</em>) and its YouTube, Google, Buffer, and TikTok integrations. By
+      using Deck Studio, you agree to these Terms, our <a href="privacy.html">Privacy Policy</a>,
+      and our <a href="acceptable-use/">Acceptable Use Policy</a>.
     </p>
 
-    <h2>1. YouTube Terms of Service</h2>
+    <h2>1. YouTube Terms of Service &amp; Google Policies</h2>
     <div class="notice">
       <p>
-        PeakCut integrates with YouTube API Services. By using PeakCut's YouTube features, you
-        explicitly agree to be bound by the
+        Deck Studio integrates with YouTube API Services. By using Deck Studio's YouTube features,
+        you explicitly agree to be bound by the
         <a href="https://www.youtube.com/t/terms" rel="noopener noreferrer">YouTube Terms of Service</a>
         and acknowledge the
-        <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a>.
+        <a href="http://www.google.com/policies/privacy" rel="noopener noreferrer">Google Privacy Policy</a>
+        and the
+        <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener noreferrer">Google API Services User Data Policy</a>.
       </p>
     </div>
 
     <h2>2. Content Rights &amp; Creator Responsibility</h2>
     <ul>
       <li>
-        You are solely responsible for all source media, clips, captions, metadata, and videos you
-        process or publish using PeakCut.
+        You retain ownership of your original media and remain solely responsible for all source
+        videos, streams, clips, voiceovers, captions, titles, and metadata processed or published
+        through Deck Studio.
       </li>
       <li>
-        You represent and warrant that you own, or hold all necessary licenses, permissions, or
-        verified rights (such as Creative Commons Attribution licenses with proper attribution) to
-        edit and publish any media processed through PeakCut.
+        You represent and warrant that you own, or hold verifiable licenses or explicit permissions
+        (such as Creative Commons Attribution licenses with required creator attribution) for every
+        source ingested, rendered, or distributed.
       </li>
       <li>
-        You must comply with all applicable copyright laws, platform community guidelines, and API
-        policies on YouTube and any other connected platform.
+        You must comply with copyright law and all platform community guidelines and developer
+        policies across YouTube, TikTok, Buffer, Twitch, and Kick.
       </li>
     </ul>
 
-    <h2>3. Operator-Controlled Publishing</h2>
-    <p>
-      PeakCut runs locally on your machine and only uploads videos to a connected YouTube channel
-      when you authorize the channel via Google OAuth 2.0 and enable publishing. You may disable
-      publishing or disconnect your account at any time.
-    </p>
-
-    <h2>4. Acceptable Use</h2>
-    <p>You agree not to use PeakCut to:</p>
+    <h2>3. Operator-Controlled Publishing, Scheduling &amp; Reconnection</h2>
     <ul>
-      <li>Violate the YouTube Terms of Service, Google API Services User Data Policy, or applicable law.</li>
-      <li>Upload infringing, deceptive, spam, or unauthorized third-party content.</li>
-      <li>Attempt to circumvent platform rate limits, quotas, or security controls.</li>
+      <li>
+        Deck Studio executes locally under fail-closed operator locks: live publishing, standing
+        channel autopost, and crossover schedule experiments remain off until you explicitly
+        authorize them.
+      </li>
+      <li>
+        YouTube OAuth connections request <code>youtube.upload</code>,
+        <code>youtube.readonly</code>, and optional <code>yt-analytics.readonly</code> scopes,
+        enforce channel-locked reconnection against immutable YouTube channel IDs, and store tokens
+        locally encrypted with Windows DPAPI.
+      </li>
+      <li>
+        TikTok publishing operates via operator-configured Buffer drafts/queues or authorized
+        TikTok Login Kit / Content Posting API workflows, with multi-horizon performance snapshots
+        recorded at <code>2h</code>, <code>24h</code>, <code>72h</code>, <code>7d</code>, and
+        <code>28d</code> intervals where scopes permit.
+      </li>
+      <li>
+        You may disable publishing, disconnect accounts in Deck Studio, or revoke access at
+        <a href="https://myaccount.google.com/permissions" rel="noopener noreferrer">https://myaccount.google.com/permissions</a>
+        at any time.
+      </li>
     </ul>
 
-    <h2>5. Disclaimer of Warranties</h2>
+    <h2>4. Open-Source Licensing (MIT &amp; GNU AGPL-3.0)</h2>
     <p>
-      PeakCut is provided "as is" and "as available" without warranties of any kind, whether
-      express or implied, including merchantability, fitness for a particular purpose, or
-      non-infringement. We do not guarantee uninterrupted access to third-party APIs such as
-      YouTube Data API or YouTube Analytics API.
+      Deck Studio builds upon upstream <strong>PeakCut</strong>
+      (<code>Copyright (c) 2026 PeakCut contributors</code>, MIT License in <code>LICENSE</code>)
+      and incorporates caption chunking code from <strong>SupoClip</strong> under the
+      <strong>GNU Affero General Public License v3.0 (AGPL-3.0)</strong>
+      (<code>third_party/NOTICE.md</code>, <code>third_party/SupoClip-AGPL-3.0.txt</code>). The
+      combined software is not MIT-only; distributing or operating modified network versions
+      requires compliance with GNU AGPL-3.0 (including Section 13 source-availability obligations)
+      alongside retention of upstream MIT copyright notices.
     </p>
 
-    <h2>6. Limitation of Liability</h2>
+    <h2>5. Acceptable Use &amp; Non-Endorsement</h2>
     <p>
-      To the fullest extent permitted by law, PeakCut and its authors shall not be liable for any
-      indirect, incidental, special, consequential, or punitive damages, or any loss of data,
-      revenue, or channel standing arising out of your use of the software.
+      You may not use Deck Studio to upload unauthorized or infringing content, publish deceptive
+      or spam media, or circumvent platform rate limits, quotas, or safety gates. Deck Studio is an
+      independent software project and is not affiliated with or endorsed by Google, YouTube,
+      TikTok, ByteDance, Buffer, Twitch, Kick, or Rockstar Games.
+    </p>
+
+    <h2>6. Disclaimer of Warranties &amp; Limitation of Liability</h2>
+    <p>
+      DECK STUDIO IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR
+      IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. TO
+      THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE AUTHORS AND OPERATORS SHALL NOT BE LIABLE
+      FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF
+      DATA, REVENUE, OR CHANNEL ACCESS ARISING OUT OF YOUR USE OF THE SOFTWARE.
     </p>
 
     <h2>7. Changes &amp; Contact</h2>
     <p>
-      We may update these Terms from time to time. Continued use of PeakCut after updates
-      constitutes acceptance of the revised Terms. For questions, contact
-      <a href="mailto:support@peakcut.app">support@peakcut.app</a>.
+      We may update these Terms from time to time by posting an updated effective date on this
+      page. For questions regarding these Terms, open an issue at
+      <a href="https://github.com/problemsolver-web/peakcut-site/issues" rel="noopener noreferrer">https://github.com/problemsolver-web/peakcut-site/issues</a>.
     </p>
   </main>
 
   <footer>
     <div class="wrap footer-row">
-      <span>&copy; 2026 PeakCut</span>
+      <span>&copy; 2026 Deck Studio (formerly PeakCut)</span>
       <div class="nav-links">
         <a href="./">Home</a>
         <a href="privacy.html">Privacy Policy</a>
+        <a href="acceptable-use/">Acceptable Use</a>
         <a href="https://www.youtube.com/t/terms" rel="noopener noreferrer">YouTube Terms of Service</a>
-        <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a>
+        <a href="http://www.google.com/policies/privacy" rel="noopener noreferrer">Google Privacy Policy</a>
       </div>
     </div>
   </footer>
