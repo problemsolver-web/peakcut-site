@@ -66,7 +66,7 @@ a:hover {
   left: -9999px;
   top: 0;
   background: var(--ds-accent);
-  color: #FFFFFF;
+  color: #0E0E0F;
   padding: 10px 16px;
   font-weight: 600;
   text-decoration: none;
@@ -158,12 +158,19 @@ header, header.site-header {
 }
 
 .hero-band {
-  background: rgba(16, 17, 22, 0.34);
-  backdrop-filter: blur(16px) saturate(125%);
-  -webkit-backdrop-filter: blur(16px) saturate(125%);
+  background: transparent;
   color: var(--ds-rail-ink);
-  border-bottom: 1px solid rgba(244, 239, 232, 0.16);
-  padding: 54px 0 50px;
+  padding: 36px 24px 8px;
+}
+
+.hero-band > .wrap {
+  background: rgba(18, 20, 28, 0.44);
+  backdrop-filter: blur(16px) saturate(126%);
+  -webkit-backdrop-filter: blur(16px) saturate(126%);
+  border: 1px solid rgba(244, 239, 232, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 16px 38px rgba(0, 0, 0, 0.28);
+  border-radius: 20px;
+  padding: 36px 34px;
 }
 
 .hero-band h1 {
@@ -197,7 +204,7 @@ main.flush-top {
   text-transform: uppercase;
   color: var(--ds-accent);
   background: var(--ds-accent-soft);
-  border: 1px solid #F3CEC6;
+  border: 1px solid rgba(214, 122, 83, 0.42);
   padding: 4px 11px;
   border-radius: 4px;
   margin-bottom: 16px;
@@ -236,7 +243,7 @@ h1 {
 }
 
 .hero-band .transition-banner {
-  background: var(--ds-rail-surface);
+  background: rgba(14, 14, 15, 0.42);
   border-color: var(--ds-rail-hairline);
   border-left: 3px solid var(--ds-accent);
   color: var(--ds-rail-ink);
@@ -498,7 +505,10 @@ footer a:hover, footer.site-footer a:hover {
     padding: 0 16px;
   }
   .hero-band {
-    padding: 40px 0 36px;
+    padding: 20px 16px 4px;
+  }
+  .hero-band > .wrap {
+    padding: 24px 20px;
   }
   main {
     padding: 32px 0 52px;
@@ -514,7 +524,7 @@ footer a:hover, footer.site-footer a:hover {
     background-image: none;
     background-color: #0E0E0F;
   }
-  header, header.site-header, .hero-band, .card, .notice, .callout {
+  header, header.site-header, .hero-band > .wrap, .card, .notice, .callout {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     background: #15161A;
