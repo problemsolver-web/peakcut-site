@@ -1,23 +1,23 @@
-/* Deck Studio — Broadcast & Editorial Production Studio Static Site Stylesheet */
+/* Deck Studio — Approved Architectural Glass & Brand Identity Static Site Stylesheet */
 :root {
-  --ds-rail-bg: #0C0E12;
-  --ds-rail-surface: #141820;
-  --ds-rail-hairline: #222834;
-  --ds-rail-ink: #ECEFF4;
-  --ds-rail-dim: #8B95A5;
-  --ds-bg: #F8F8F6;
-  --ds-card: #FFFFFF;
-  --ds-subtle: #F1F2EE;
-  --ds-border: #E2E4DF;
-  --ds-ink: #111418;
-  --ds-ink-dim: #525B68;
-  --ds-accent: #D94E34;
-  --ds-accent-hover: #C14129;
-  --ds-accent-soft: #FDF1EE;
-  --ds-blue: #2563EB;
-  --ds-ok: #0D8A52;
-  --ds-warn: #C87A19;
-  --ds-err: #C9353F;
+  --ds-rail-bg: #0E0E0F;
+  --ds-rail-surface: #15161A;
+  --ds-rail-hairline: rgba(244, 239, 232, 0.14);
+  --ds-rail-ink: #F4EFE8;
+  --ds-rail-dim: #C4BEB6;
+  --ds-bg: #0E0E0F;
+  --ds-card: rgba(20, 21, 27, 0.52);
+  --ds-subtle: rgba(14, 14, 15, 0.44);
+  --ds-border: rgba(244, 239, 232, 0.16);
+  --ds-ink: #F4EFE8;
+  --ds-ink-dim: #C4BEB6;
+  --ds-accent: #D67A53;
+  --ds-accent-hover: #C26843;
+  --ds-accent-soft: rgba(214, 122, 83, 0.16);
+  --ds-blue: #93B4F5;
+  --ds-ok: #34D399;
+  --ds-warn: #F0A949;
+  --ds-err: #F0626E;
   --max: 1040px;
 }
 
@@ -32,16 +32,22 @@ html {
 html, body {
   margin: 0;
   padding: 0;
-  background: var(--ds-bg);
+  background-color: #0E0E0F;
+  background-image:
+    linear-gradient(180deg, rgba(14, 14, 15, 0.34) 0%, rgba(14, 14, 15, 0.42) 55%, rgba(14, 14, 15, 0.78) 100%),
+    url("brand/studio-backdrop.webp");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
   color: var(--ds-ink);
-  font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  font-family: "Geist", "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
   font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: var(--ds-accent-hover);
+  color: var(--ds-accent);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -86,7 +92,9 @@ a:hover {
 }
 
 header, header.site-header {
-  background: var(--ds-rail-bg);
+  background: rgba(16, 17, 22, 0.56);
+  backdrop-filter: blur(16px) saturate(128%);
+  -webkit-backdrop-filter: blur(16px) saturate(128%);
   border-bottom: 1px solid var(--ds-rail-hairline);
   position: sticky;
   top: 0;
@@ -150,18 +158,20 @@ header, header.site-header {
 }
 
 .hero-band {
-  background: var(--ds-rail-bg);
+  background: rgba(16, 17, 22, 0.34);
+  backdrop-filter: blur(16px) saturate(125%);
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
   color: var(--ds-rail-ink);
-  border-bottom: 3px solid var(--ds-accent);
-  padding: 56px 0 52px;
+  border-bottom: 1px solid rgba(244, 239, 232, 0.16);
+  padding: 54px 0 50px;
 }
 
 .hero-band h1 {
-  color: #FFFFFF;
+  color: #F4EFE8;
 }
 
 .hero-band .lead {
-  color: #B4BDCB;
+  color: #C4BEB6;
 }
 
 main {
@@ -194,9 +204,9 @@ main.flush-top {
 }
 
 .hero-band .eyebrow {
-  background: var(--ds-rail-surface);
-  border-color: var(--ds-rail-hairline);
-  color: #F48A76;
+  background: rgba(214, 122, 83, 0.16);
+  border-color: rgba(214, 122, 83, 0.38);
+  color: #F4EFE8;
 }
 
 h1 {
@@ -262,24 +272,25 @@ h1 {
 .btn-primary {
   background: var(--ds-accent);
   border-color: var(--ds-accent);
-  color: #FFFFFF;
+  color: #0E0E0F;
 }
 
 .btn-primary:hover {
   background: var(--ds-accent-hover);
   border-color: var(--ds-accent-hover);
-  color: #FFFFFF;
+  color: #0E0E0F;
 }
 
 .hero-band .btn:not(.btn-primary) {
-  background: var(--ds-rail-surface);
-  border-color: var(--ds-rail-hairline);
+  background: rgba(244, 239, 232, 0.08);
+  border-color: var(--ds-border);
   color: var(--ds-rail-ink);
 }
 
 .hero-band .btn:not(.btn-primary):hover {
-  border-color: #3B465B;
-  color: #FFFFFF;
+  background: rgba(244, 239, 232, 0.16);
+  border-color: rgba(244, 239, 232, 0.30);
+  color: #F4EFE8;
 }
 
 section {
@@ -324,8 +335,11 @@ p {
 
 .card {
   background: var(--ds-card);
+  backdrop-filter: blur(14px) saturate(125%);
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
   border: 1px solid var(--ds-border);
-  border-radius: 8px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 30px rgba(0, 0, 0, 0.24);
+  border-radius: 14px;
   padding: 20px;
 }
 
@@ -346,34 +360,36 @@ p {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  padding: 3px 8px;
-  border-radius: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
   border: 1px solid var(--ds-border);
 }
 
 .state-ok {
-  color: var(--ds-ok);
-  background: #EAF6F0;
-  border-color: #BDE3CF;
+  color: #6EE7B7;
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.34);
 }
 
 .state-warn {
-  color: #8F530A;
-  background: #FEF6E9;
-  border-color: #F3D9B1;
+  color: #F7C278;
+  background: rgba(224, 154, 58, 0.16);
+  border-color: rgba(240, 169, 73, 0.36);
 }
 
 .state-err {
-  color: var(--ds-err);
-  background: #FDF0F1;
-  border-color: #F4C3C7;
+  color: #FCA5AD;
+  background: rgba(224, 82, 94, 0.18);
+  border-color: rgba(240, 98, 110, 0.36);
 }
 
 .notice, .callout {
   background: var(--ds-card);
+  backdrop-filter: blur(14px) saturate(125%);
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
   border: 1px solid var(--ds-border);
   border-left: 3px solid var(--ds-accent);
-  border-radius: 6px;
+  border-radius: 12px;
   padding: 16px 18px;
   margin: 20px 0;
   color: var(--ds-ink);
@@ -490,6 +506,18 @@ footer a:hover, footer.site-footer a:hover {
   th, td {
     padding: 10px;
     font-size: 0.86rem;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html, body {
+    background-image: none;
+    background-color: #0E0E0F;
+  }
+  header, header.site-header, .hero-band, .card, .notice, .callout {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: #15161A;
   }
 }
 

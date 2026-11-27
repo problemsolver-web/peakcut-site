@@ -1,8 +1,26 @@
 <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Deck Studio mark">
-  <rect x="1" y="1" width="62" height="62" rx="14" fill="#0C0E12" stroke="#222834" stroke-width="2"/>
-  <rect x="22" y="11" width="30" height="30" rx="6" fill="#141820" stroke="#343D4F" stroke-width="1.5"/>
-  <rect x="12" y="21" width="30" height="30" rx="6" fill="#F8F8F6" stroke="#E2E4DF" stroke-width="1.5"/>
-  <rect x="17" y="27" width="14" height="5" rx="2.5" fill="#D94E34"/>
-  <rect x="17" y="36" width="20" height="3" rx="1.5" fill="#111418"/>
-  <rect x="17" y="42" width="13" height="3" rx="1.5" fill="#525B68"/>
+  <defs>
+    <linearGradient id="dsFavA" x1="14" y1="14" x2="14" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D67A53" stop-opacity="0.92"/>
+      <stop offset="65%" stop-color="#D67A53" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#D67A53" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="dsFavB" x1="19" y1="10" x2="50" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E28B65"/>
+      <stop offset="55%" stop-color="#D67A53"/>
+      <stop offset="100%" stop-color="#9E5236" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="dsFavArc" x1="23" y1="8" x2="52" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E28B65"/>
+      <stop offset="70%" stop-color="#D67A53"/>
+      <stop offset="100%" stop-color="#D67A53" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="#0E0E0F" stroke="#262629" stroke-width="1.5"/>
+  <g transform="translate(0,-1.5)">
+    <path d="M12.5 18.8L15.8 18.0V46.6L12.5 45.7V18.8Z" fill="url(#dsFavA)"/>
+    <path d="M23.0 10.6C34.5 13.2 44.3 17.2 50.2 22.8C51.0 23.6 51.4 24.7 51.4 25.5C45.8 20.6 35.6 17.0 23.0 14.5V10.6Z" fill="url(#dsFavArc)"/>
+    <path d="M18.0 14.7L21.8 15.4C33.1 17.5 42.6 20.5 49.0 24.8C46.8 24.0 44.4 23.3 41.7 22.6C35.2 21.0 28.2 19.9 21.8 19.1V50.1L18.0 49.2V14.7Z" fill="url(#dsFavB)"/>
+    <path d="M24.4 22.2L41.8 23.7C48.8 24.4 53.6 28.6 54.2 34.8L47.5 37.9C46.9 32.8 43.9 29.9 39.0 29.6L30.9 29.0V47.3L39.2 45.4C43.7 44.4 46.5 42.5 47.4 39.8L54.1 36.7C53.6 44.0 48.6 48.8 40.7 50.5L24.4 54.0V22.2Z" fill="#F4EFE8"/>
+  </g>
 </svg>

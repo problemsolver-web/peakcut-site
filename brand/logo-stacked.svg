@@ -1,0 +1,25 @@
+<svg width="164" height="48" viewBox="0 0 164 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Deck Studio">
+  <defs>
+    <linearGradient id="dsSCopperA" x1="8" y1="9" x2="8" y2="39" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D67A53" stop-opacity="0.92"/>
+      <stop offset="65%" stop-color="#D67A53" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#D67A53" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="dsSCopperB" x1="13" y1="6" x2="41" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E28B65"/>
+      <stop offset="55%" stop-color="#D67A53"/>
+      <stop offset="100%" stop-color="#9E5236" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="dsSCopperArc" x1="16" y1="4" x2="43" y2="19" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E28B65"/>
+      <stop offset="70%" stop-color="#D67A53"/>
+      <stop offset="100%" stop-color="#D67A53" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <path d="M5.5 12.2L8.5 11.4V37.6L5.5 36.8V12.2Z" fill="url(#dsSCopperA)"/>
+  <path d="M15.2 4.6C25.8 7.0 34.8 10.6 40.2 15.8C40.9 16.5 41.3 17.5 41.3 18.2C36.2 13.7 26.8 10.4 15.2 8.2V4.6Z" fill="url(#dsSCopperArc)"/>
+  <path d="M10.6 8.4L14.1 9.0C24.5 10.9 33.2 13.7 39.1 17.6C37.1 16.9 34.9 16.2 32.4 15.6C26.4 14.1 20.0 13.1 14.1 12.4V40.8L10.6 40.0V8.4Z" fill="url(#dsSCopperB)"/>
+  <path d="M16.4 15.2L32.4 16.6C38.8 17.2 43.2 21.1 43.8 26.8L37.6 29.6C37.1 24.9 34.3 22.3 29.8 22.0L22.4 21.4V38.2L30.0 36.5C34.1 35.6 36.7 33.8 37.5 31.3L43.7 28.5C43.2 35.2 38.6 39.6 31.4 41.2L16.4 44.4V15.2Z" fill="#F4EFE8"/>
+  <text x="54" y="23.5" fill="#F4EFE8" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="16" font-weight="700" letter-spacing="0.10em">DECK</text>
+  <text x="54" y="39.5" fill="#F4EFE8" fill-opacity="0.88" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="600" letter-spacing="0.12em">STUDIO</text>
+</svg>
