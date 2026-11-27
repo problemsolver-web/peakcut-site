@@ -409,7 +409,21 @@ p {
 }
 
 .doc, .legal-main {
-  max-width: 800px;
+  max-width: 860px;
+  margin: 32px auto 56px;
+  padding: 36px 40px 44px;
+  background: rgba(18, 20, 28, 0.56);
+  backdrop-filter: blur(16px) saturate(126%);
+  -webkit-backdrop-filter: blur(16px) saturate(126%);
+  border: 1px solid rgba(244, 239, 232, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 16px 38px rgba(0, 0, 0, 0.28);
+  border-radius: 20px;
+}
+
+.doc .notice, .legal-main .callout {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: rgba(14, 14, 15, 0.44);
 }
 
 .doc ul, .legal-main ul {
@@ -513,6 +527,10 @@ footer a:hover, footer.site-footer a:hover {
   main {
     padding: 32px 0 52px;
   }
+  main.doc, main.legal-main {
+    margin: 20px 16px 40px;
+    padding: 24px 20px 32px;
+  }
   th, td {
     padding: 10px;
     font-size: 0.86rem;
@@ -524,7 +542,7 @@ footer a:hover, footer.site-footer a:hover {
     background-image: none;
     background-color: #0E0E0F;
   }
-  header, header.site-header, .hero-band > .wrap, .card, .notice, .callout {
+  header, header.site-header, .hero-band > .wrap, .doc, .legal-main, .card, .notice, .callout {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     background: #15161A;
